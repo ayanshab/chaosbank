@@ -32,3 +32,8 @@ for file in "${FILES[@]}"; do
   echo "Applying ${file}"
   kubectl apply -n "$NAMESPACE" -f "${BASE}/${file}"
 done
+
+# Upstream turns on Google Cloud tracing for each service. On a laptop there
+# are no Google credentials, so the services crash at startup. Turning tracing
+# off is fine for this local lab; we'll add tracing back with OpenTelemetry.
+kubectl -n "$NAMESPACE" set env deployment --all ENABLE_TRACING=false
