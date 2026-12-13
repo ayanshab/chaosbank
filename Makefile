@@ -1,10 +1,10 @@
-# ChaosBank: one-command setup and teardown.
+# ChaosBank: one-command setup, teardown and checks.
 # Make sure you're in the repo root when you run these.
 
 CLUSTER_NAME := chaosbank
 NAMESPACE := chaosbank
 
-.PHONY: up down cluster-up deploy status
+.PHONY: up down cluster-up deploy status smoke
 
 # Rebuild everything from zero: cluster, then the bank.
 up: cluster-up deploy
@@ -25,3 +25,7 @@ down:
 status:
 	kubectl get nodes
 	kubectl -n $(NAMESPACE) get pods
+
+# Yes/no check: is the bank healthy and can testuser log in?
+smoke:
+	./scripts/smoke-test.sh
