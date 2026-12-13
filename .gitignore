@@ -1,0 +1,23 @@
+# Local cluster credentials (never commit a kubeconfig)
+kubeconfig
+*.kubeconfig
+
+# Secrets and local environment files
+.env
+*.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Raw experiment output (summaries get committed, raw dumps don't)
+results/raw/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
