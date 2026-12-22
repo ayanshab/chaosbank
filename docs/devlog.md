@@ -20,4 +20,5 @@ Short notes on what I tried, what broke, and what I learned. Newest first.
 **What I learned**
 - Pinning a version gives me a consistent starting point. If something breaks during an experiment, I want to know whether it was caused by my changes rather than an upstream update.
 - Getting the application running isn't enough. I need a repeatable way to verify that it's healthy before I start introducing failures. That's why the smoke test is part of the setup rather than something I run manually whenever I feel like it.
+
 **Next:** Build a ledger invariant checker. Before experimenting with ACID properties, I need a reliable way to verify that money isn't being created, lost, or duplicated when things go wrong.

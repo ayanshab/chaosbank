@@ -1,0 +1,26 @@
+# Bank of Anthos, pinned to upstream tag v0.6.11.
+# Upstream's kubernetes-manifests/ folder has no kustomization.yaml, so each
+# manifest is listed by URL. Pinning the tag means everyone who clones this
+# repo deploys the same bank.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Put everything in its own namespace so we can wipe it cleanly.
+namespace: chaosbank
+
+resources:
+  # Demo JWT signing key (upstream's committed demo key; fine for a local lab).
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/extras/jwt/jwt-secret.yaml
+
+  # The bank itself. loadgenerator.yaml is left out on purpose: it sends
+  # constant fake traffic, which would blur baselines later. We'll add it back
+  # when we build the steady-state measurements.
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/config.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/accounts-db.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/ledger-db.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/balance-reader.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/ledger-writer.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/transaction-history.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/userservice.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/contacts.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/bank-of-anthos/v0.6.11/kubernetes-manifests/frontend.yaml
