@@ -4,7 +4,7 @@
 CLUSTER_NAME := chaosbank
 NAMESPACE := chaosbank
 
-.PHONY: up down cluster-up deploy status smoke check
+.PHONY: up down cluster-up deploy status smoke check seed
 
 # Rebuild everything from zero: cluster, then the bank.
 up: cluster-up deploy
@@ -34,3 +34,7 @@ smoke:
 # For before/after snapshots, call the script directly with --save and --compare.
 check:
 	python3 scripts/ledger_check.py
+
+# Create fake users with money. Safe to run again.
+seed:
+	python3 scripts/seed.py
