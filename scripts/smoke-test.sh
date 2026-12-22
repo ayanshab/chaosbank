@@ -25,7 +25,7 @@ for _ in $(seq 1 20); do
   sleep 1
 done
 
-echo "3/3 Checking the login page and logging in as testuser..."
+echo "3/3 Logging in as testuser and checking the home page..."
 status=$(curl -s -o /dev/null -w "%{http_code}" "${URL}/login")
 if [ "$status" != "200" ]; then
   echo "FAIL: login page returned HTTP ${status}"
@@ -39,4 +39,22 @@ if ! grep -qi "^set-cookie: token=" <<< "$headers"; then
   exit 1
 fi
 
-echo "PASS: all pods are Ready, the login page loads, and testuser can log in"
+# Logging in is not enough: the home page also has to show money. It draws
+# "$---" or "Could Not Load" when balancereader or transactionhistory is broken.
+token=$(grep -i "^set-cookie: token=" <<< "$headers" | sed 's/^[^=]*=//; s/;.*//')
+home_ok=false
+for _ in $(seq 1 10); do
+  page=$(curl -s -b "token=${token}" "${URL}/home")
+  if grep -q 'id="current-balance"' <<< "$page" &&
+     ! grep -qF -e '$---' -e 'Could Not Load' <<< "$page"; then
+    home_ok=true
+    break
+  fi
+  sleep 3
+done
+if [ "$home_ok" != "true" ]; then
+  echo "FAIL: logged in, but the home page could not show the balance or history"
+  exit 1
+fi
+
+echo "PASS: pods Ready, testuser can log in, balance and history load"
