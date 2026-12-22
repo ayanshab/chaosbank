@@ -4,7 +4,7 @@
 CLUSTER_NAME := chaosbank
 NAMESPACE := chaosbank
 
-.PHONY: up down cluster-up deploy status smoke
+.PHONY: up down cluster-up deploy status smoke check
 
 # Rebuild everything from zero: cluster, then the bank.
 up: cluster-up deploy
@@ -29,3 +29,8 @@ status:
 # Yes/no check: is the bank healthy and can testuser log in?
 smoke:
 	./scripts/smoke-test.sh
+
+# Check the ledger's invariants (no overdrafts, valid amounts, and more).
+# For before/after snapshots, call the script directly with --save and --compare.
+check:
+	python3 scripts/ledger_check.py
