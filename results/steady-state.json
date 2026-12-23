@@ -1,0 +1,13 @@
+{
+  "taken_at": "2026-12-22T05:15:23+00:00",
+  "payments_sent": 100,
+  "success_rate_percent": 99.0,
+  "latency_ms": {
+    "p50": 363,
+    "p95": 501,
+    "max": 4320
+  },
+  "home_page_loads_percent": 100.0,
+  "acknowledged_but_missing": 0,
+  "in_ledger_but_not_acknowledged": 1
+}

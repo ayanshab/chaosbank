@@ -7,7 +7,7 @@ A sandbox bank that I break on purpose to answer two questions:
 
 ChaosBank runs Google's open-source [Bank of Anthos](https://github.com/GoogleCloudPlatform/bank-of-anthos) on a local Kubernetes cluster ([kind](https://kind.sigs.k8s.io/)) with synthetic data only. Nothing here touches real money, real customers, or the internet. See [docs/scope.md](docs/scope.md) for the rules of engagement.
 
-> **Status:** milestone 1 done, the sandbox is up. Next: a ledger invariant checker for the ACID experiments.
+> **Status:** milestones 1 to 3 done: sandbox, ledger checker, and a measured steady state. Next: the chaos tool.
 
 ![Bank of Anthos running in ChaosBank](docs/images/bank-home.png)
 

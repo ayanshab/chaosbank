@@ -4,7 +4,7 @@
 CLUSTER_NAME := chaosbank
 NAMESPACE := chaosbank
 
-.PHONY: up down cluster-up deploy status smoke check seed
+.PHONY: up down cluster-up deploy status smoke check seed baseline
 
 # Rebuild everything from zero: cluster, then the bank.
 up: cluster-up deploy
@@ -38,3 +38,7 @@ check:
 # Create fake users with money. Safe to run again.
 seed:
 	python3 scripts/seed.py
+
+# Send 100 payments and record success rate and latency.
+baseline:
+	python3 scripts/steady_state.py
